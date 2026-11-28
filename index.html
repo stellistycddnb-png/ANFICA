@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Без барьеров: история Асии</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Без барьеров">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<style>
+:root{
+  --bg:#f4f1ea; --card:#ffffff; --text:#2b2b2b; --muted:#6b6b6b;
+  --accent:#e0557a; --accent2:#4a90a4; --good:#3fa66b; --ramp:#bfe3c7; --block:#e3b0b0;
+  --tile:#e9e4d8; --ribbon:#d6334c;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --bg:#1b1a22; --card:#262430; --text:#f1efe8; --muted:#a9a6b8; --tile:#33303e; --ramp:#2f5c3f; --block:#5c2f36; }
+}
+:root[data-theme="dark"]{ --bg:#1b1a22; --card:#262430; --text:#f1efe8; --muted:#a9a6b8; --tile:#33303e; --ramp:#2f5c3f; --block:#5c2f36; }
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg); color:var(--text); font-family:-apple-system,Segoe UI,Roboto,sans-serif;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  display:flex; flex-direction:column; align-items:center;}
+.wrap{max-width:520px; width:100%; padding:1.2rem 1rem 2rem}
+h1{font-size:1.4rem; margin:.3rem 0}
+p.lead{color:var(--muted); line-height:1.45}
+.card{background:var(--card); border-radius:16px; padding:1.1rem; box-shadow:0 4px 18px rgba(0,0,0,.12); margin-top:1rem}
+button{font:inherit; cursor:pointer; border:none; border-radius:10px; padding:.7rem 1.1rem; background:var(--accent); color:#fff; font-weight:600}
+button.secondary{background:var(--accent2)}
+button:disabled{opacity:.4; cursor:default}
+.meterWrap{display:flex; align-items:center; gap:.6rem; margin:.6rem 0 1rem}
+.meter{flex:1; height:14px; background:var(--tile); border-radius:8px; overflow:hidden}
+.meter i{display:block; height:100%; background:linear-gradient(90deg,var(--accent2),var(--good)); width:0%; transition:width .4s}
+.sceneTitle{font-size:1.1rem; font-weight:700; margin-bottom:.2rem}
+.sceneText{color:var(--muted); margin-bottom:.8rem; line-height:1.4}
+.grid{display:grid; grid-template-columns:repeat(5,1fr); gap:6px; max-width:320px; margin:0 auto}
+.cell{aspect-ratio:1; background:var(--tile); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1.3rem}
+.cell.ramp{background:var(--ramp)} .cell.block{background:var(--block)} .cell.goal{outline:2px dashed var(--good)}
+.pad{display:grid; grid-template-columns:repeat(3,48px); grid-template-rows:repeat(3,48px); gap:4px; justify-content:center; margin-top:1rem}
+.pad button{padding:0; font-size:1.2rem; background:var(--card); color:var(--text); border:1px solid var(--muted)}
+.hint{font-size:.85rem; color:var(--muted); text-align:center; margin-top:.5rem}
+.choices{display:flex; flex-direction:column; gap:.5rem; margin-top:.8rem}
+.choices button{text-align:left; background:var(--card); color:var(--text); border:1px solid var(--accent2)}
+.hidden{display:none}
+.ribbonStage{position:relative; height:220px; background:linear-gradient(#bcd9e6,#eef3e0); border-radius:14px; overflow:hidden; margin-top:1rem}
+:root[data-theme="dark"] .ribbonStage{background:linear-gradient(#232233,#2c2b3a)}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .ribbonStage{background:linear-gradient(#232233,#2c2b3a)} }
+.ribbon{position:absolute; left:0; right:0; top:50%; height:26px; margin-top:-13px; background:var(--ribbon); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; letter-spacing:.05em; transition:transform .6s, opacity .6s}
+.ribbon.cut{transform:translateY(-40px) rotate(-6deg); opacity:0}
+.asiya{position:absolute; bottom:14px; left:14px; font-size:2.2rem; transition:left 1.4s ease-in-out}
+.asiya.run{left:calc(100% - 50px)}
+footer{color:var(--muted); font-size:.8rem; text-align:center; margin-top:1.4rem}
+#introScreen{display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:70vh; text-align:center}
+#introScreen.hidden{display:none}
+#introScreen .ico{width:72px; height:72px; border-radius:18px; margin-bottom:1rem; opacity:0; animation:fade .8s forwards}
+#introScreen h1{opacity:0; animation:fade .8s .2s forwards}
+#introScreen .credit{opacity:0; animation:fade .8s .6s forwards; color:var(--muted); letter-spacing:.08em; font-size:.85rem; margin-top:.6rem}
+@keyframes fade{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+.analysis .bar{display:flex; align-items:center; gap:.5rem; margin:.4rem 0}
+.analysis .bar span{width:9rem; font-size:.85rem; color:var(--muted)}
+.analysis .barTrack{flex:1; height:10px; background:var(--tile); border-radius:6px; overflow:hidden}
+.analysis .barTrack i{display:block; height:100%; background:var(--accent)}
+.small{font-size:.8rem; color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div id="introScreen">
+    <img class="ico" src="icon-180.png" alt="">
+    <h1>🦽 Без барьеров<br>история Асии</h1>
+    <div class="credit">СДЕЛАНО ЗОЛОТОВОЙ АНФИСОЙ</div>
+    <div class="card" style="margin-top:1.4rem">
+      <p class="lead" id="introText">Асия хочет быть частью этого города — как любой другой человек. Помоги ей найти доступный путь в четырёх местах и поговорить с людьми. В конце — город вместе снимет барьер.</p>
+      <button id="startBtn">Начать игру</button>
+    </div>
+  </div>
+
+  <div id="gameRoot" class="hidden">
+    <div class="meterWrap"><span>🤝</span><div class="meter"><i id="meterFill"></i></div><span id="meterNum">0%</span></div>
+
+    <div class="card hidden" id="levelCard">
+      <div class="sceneTitle" id="lvlTitle"></div>
+      <div class="sceneText" id="lvlText"></div>
+      <div class="grid" id="grid"></div>
+      <div class="pad">
+        <div></div><button data-d="up">▲</button><div></div>
+        <button data-d="left">◀</button><div></div><button data-d="right">▶</button>
+        <div></div><button data-d="down">▼</button><div></div>
+      </div>
+      <div class="hint">🟩 пандус — можно проехать · 🚫 лестница — не проехать</div>
+    </div>
+
+    <div class="card hidden" id="dialogCard">
+      <div class="sceneTitle" id="dlgWho"></div>
+      <div class="sceneText" id="dlgText"></div>
+      <div class="choices" id="dlgChoices"></div>
+    </div>
+
+    <div class="card hidden" id="finaleCard">
+      <div class="sceneTitle">Финал: день города</div>
+      <div class="sceneText">Люди собрались на площади. Асия подъезжает к ленте — символу барьера, который отделял её от всех остальных.</div>
+      <div class="ribbonStage">
+        <div class="ribbon" id="ribbon">БАРЬЕР</div>
+        <div class="asiya" id="asiyaSprite">🧑‍🦽</div>
+      </div>
+      <div style="text-align:center;margin-top:1rem"><button id="cutBtn">Разорвать ленту</button></div>
+
+      <div class="card analysis hidden" id="reportCard">
+        <div class="sceneTitle">Итоговая рефлексия по выборам</div>
+        <p class="small">Это не диагноз и не настоящее психологическое заключение — просто сводка по тому, как игрок отвечал за Асию. Такой отчёт можно обсудить с психологом как повод для разговора, а не как результат теста.</p>
+        <div class="bar"><span>Открытость</span><div class="barTrack"><i id="barOpen"></i></div></div>
+        <div class="bar"><span>Избегание</span><div class="barTrack"><i id="barAvoid"></i></div></div>
+        <div class="bar"><span>Защитная реакция</span><div class="barTrack"><i id="barDefend"></i></div></div>
+        <p class="sceneText" id="reportText" style="margin-top:.6rem"></p>
+        <div style="display:flex; gap:.5rem; flex-wrap:wrap">
+          <button class="secondary" id="downloadBtn">Скачать отчёт (.txt)</button>
+          <button class="secondary" id="againBtn">Сыграть ещё раз</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>Учебный прототип об инклюзии. Люди с инвалидностью — такая же часть общества, просто иногда городу самому не хватает пандусов.</footer>
+</div>
+
+<script>
+const LEVELS = [
+  { title:'Уровень 1 · Школа', text:'У входа — лестница. Нужно найти пандус сбоку, чтобы попасть на урок.',
+    goal:[4,2], blocks:[[1,2],[2,2]], ramps:[[3,2]],
+    npc:'Одноклассник', line:'Ого, а зачем тебе кто-то помогает, ты что, сама не можешь?',
+    choices:[
+      {t:'Спокойно объяснить: иногда нужна помощь, и это нормально', type:'assertive', good:true},
+      {t:'Промолчать и уехать', type:'avoidant', good:false},
+      {t:'Раздражённо огрызнуться', type:'defensive', good:false}
+    ]},
+  { title:'Уровень 2 · Парк', text:'Дорожка разбита бордюром. Поищи пологий съезд.',
+    goal:[0,4], blocks:[[2,1],[2,2],[2,3]], ramps:[[2,0]],
+    npc:'Мама с коляской', line:'Смотри, ей тоже нужен съезд, как и нам с коляской — тут одна проблема на двоих.',
+    choices:[
+      {t:'Согласиться: доступная среда удобна всем', type:'assertive', good:true},
+      {t:'Пожать плечами и промолчать', type:'avoidant', good:false}
+    ]},
+  { title:'Уровень 3 · Автобус', text:'У первой двери нет аппарели. Доедь до средней, где её опускают.',
+    goal:[4,0], blocks:[[1,0],[2,0]], ramps:[[1,1],[2,1]],
+    npc:'Водитель', line:'Подождите, сейчас опущу аппарель, никуда не торопитесь.',
+    choices:[
+      {t:'Поблагодарить', type:'accepting', good:true},
+      {t:'Сделать вид, что не услышала', type:'avoidant', good:false}
+    ]},
+  { title:'Уровень 4 · Кафе', text:'У входа ступенька. Есть отдельный безбарьерный вход сбоку.',
+    goal:[2,4], blocks:[[2,1]], ramps:[[1,1]],
+    npc:'Бариста', line:'Давайте мы вам столик у окна освободим, как и всем гостям?',
+    choices:[
+      {t:'Сказать спасибо, это именно то, что нужно', type:'accepting', good:true},
+      {t:'Уйти, не ответив', type:'avoidant', good:false}
+    ]}
+];
+let trust = 0, cur = 0, pos = [0,0];
+const picks = [];
+const $ = s => document.querySelector(s);
+
+$('#startBtn').onclick = () => {
+  $('#introScreen').classList.add('hidden');
+  $('#gameRoot').classList.remove('hidden');
+  openLevel(0);
+};
+function updateMeter(){ const p = Math.max(0,Math.min(100,trust)); $('#meterFill').style.width=p+'%'; $('#meterNum').textContent=p+'%'; }
+function openLevel(i){
+  cur=i; pos=[0,0];
+  $('#dialogCard').classList.add('hidden'); $('#levelCard').classList.remove('hidden');
+  const lv=LEVELS[i]; $('#lvlTitle').textContent=lv.title; $('#lvlText').textContent=lv.text; renderGrid();
+}
+function cellType(lv,x,y){
+  if (lv.blocks.some(b=>b[0]===x&&b[1]===y)) return 'block';
+  if (lv.ramps.some(r=>r[0]===x&&r[1]===y)) return 'ramp';
+  if (lv.goal[0]===x&&lv.goal[1]===y) return 'goal';
+  return '';
+}
+function renderGrid(){
+  const lv=LEVELS[cur], g=$('#grid'); g.innerHTML='';
+  for(let y=0;y<5;y++) for(let x=0;x<5;x++){
+    const d=document.createElement('div'); const t=cellType(lv,x,y);
+    d.className='cell'+(t?' '+t:'');
+    if (pos[0]===x && pos[1]===y) d.textContent='🧑‍🦽';
+    else if (t==='ramp') d.textContent='🟩'; else if (t==='block') d.textContent='🚫'; else if (t==='goal') d.textContent='🏁';
+    g.appendChild(d);
+  }
+}
+document.querySelectorAll('.pad button').forEach(b=> b.onclick = () => move(b.dataset.d));
+document.addEventListener('keydown', e=>{
+  const map={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'};
+  if (map[e.key]) move(map[e.key]);
+});
+function move(d){
+  if ($('#levelCard').classList.contains('hidden')) return;
+  const lv=LEVELS[cur]; let [x,y]=pos;
+  if(d==='up')y--; if(d==='down')y++; if(d==='left')x--; if(d==='right')x++;
+  if(x<0||x>4||y<0||y>4) return;
+  if (lv.blocks.some(b=>b[0]===x&&b[1]===y)) return;
+  pos=[x,y]; renderGrid();
+  if (x===lv.goal[0] && y===lv.goal[1]) setTimeout(()=>openDialog(lv), 250);
+}
+function openDialog(lv){
+  $('#levelCard').classList.add('hidden'); $('#dialogCard').classList.remove('hidden');
+  $('#dlgWho').textContent=lv.npc; $('#dlgText').textContent=lv.line;
+  const box=$('#dlgChoices'); box.innerHTML='';
+  lv.choices.forEach(c=>{
+    const b=document.createElement('button'); b.textContent=c.t;
+    b.onclick = () => {
+      trust += c.good ? 20 : 3; updateMeter();
+      picks.push({level: lv.title, npc: lv.npc, choice: c.t, type: c.type});
+      if (cur+1 < LEVELS.length) openLevel(cur+1); else openFinale();
+    };
+    box.appendChild(b);
+  });
+}
+function openFinale(){ $('#dialogCard').classList.add('hidden'); $('#finaleCard').classList.remove('hidden'); }
+$('#cutBtn').onclick = () => {
+  $('#cutBtn').disabled = true; $('#asiyaSprite').classList.add('run');
+  setTimeout(()=>{ $('#ribbon').classList.add('cut'); showReport(); }, 700);
+};
+function showReport(){
+  const n = picks.length || 1;
+  const cnt = {assertive:0, avoidant:0, defensive:0, accepting:0};
+  picks.forEach(p=> cnt[p.type] = (cnt[p.type]||0)+1);
+  const openness = Math.round(100*(cnt.assertive+cnt.accepting)/n);
+  const avoidance = Math.round(100*cnt.avoidant/n);
+  const defend = Math.round(100*cnt.defensive/n);
+  $('#barOpen').style.width = openness+'%';
+  $('#barAvoid').style.width = avoidance+'%';
+  $('#barDefend').style.width = defend+'%';
+  let text;
+  if (openness >= avoidance && openness >= defend)
+    text = 'Игрок чаще выбирал открытые, принимающие реакции — Асия говорила о себе прямо и благодарила за поддержку, когда это было уместно.';
+  else if (avoidance >= defend)
+    text = 'Игрок чаще выбирал промолчать или уйти — Асия в этих сценах избегала разговора, даже когда к ней обращались доброжелательно.';
+  else
+    text = 'Игрок чаще выбирал резкую реакцию — Асия отвечала раздражением там, где можно было просто объяснить ситуацию.';
+  $('#reportText').textContent = text + ' Итоговый уровень понимания города: ' + Math.max(0,Math.min(100,trust)) + '%.';
+  $('#reportCard').classList.remove('hidden');
+}
+$('#downloadBtn').onclick = () => {
+  const lines = ['Отчёт по игре «Без барьеров: история Асии»', 'Это игровая рефлексия, не клиническое заключение.', ''];
+  picks.forEach((p,i)=> lines.push((i+1)+'. '+p.level+' — '+p.npc+': выбор «'+p.choice+'» ('+p.type+')'));
+  lines.push('', $('#reportText').textContent);
+  const blob = new Blob([lines.join('\n')], {type:'text/plain'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'asiya-report.txt'; a.click();
+};
+$('#againBtn').onclick = () => location.reload();
+</script>
+</body>
+</html>
