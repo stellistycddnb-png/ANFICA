@@ -12,60 +12,84 @@
 <link rel="manifest" href="manifest.json">
 <style>
 :root{
-  --bg:#f4f1ea; --card:#ffffff; --text:#2b2b2b; --muted:#6b6b6b;
-  --accent:#e0557a; --accent2:#4a90a4; --good:#3fa66b; --ramp:#bfe3c7; --block:#e3b0b0;
-  --tile:#e9e4d8; --ribbon:#d6334c;
+  --bg:#f3eee3; --bg2:#eadfe8; --card:#ffffff; --text:#2b2630; --muted:#726c7a;
+  --accent:#e0557a; --accent2:#4a90a4; --accent3:#f3a53e; --good:#3fa66b;
+  --ramp:#bfe3c7; --block:#f0bcbc; --tile:#efe9db; --line:#e4dccf;
+  --ribbon:#d6334c; --shadow:0 10px 30px rgba(60,30,50,.12);
   color-scheme: light dark;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){ --bg:#1b1a22; --card:#262430; --text:#f1efe8; --muted:#a9a6b8; --tile:#33303e; --ramp:#2f5c3f; --block:#5c2f36; }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#17151d; --bg2:#1d1826; --card:#242030; --text:#f1eef7; --muted:#a79fb4;
+  --tile:#352f42; --line:#3a3348; --block:#5c2f36; --ramp:#2f5c3f; --shadow:0 10px 30px rgba(0,0,0,.45);
+}}
+:root[data-theme="dark"]{
+  --bg:#17151d; --bg2:#1d1826; --card:#242030; --text:#f1eef7; --muted:#a79fb4;
+  --tile:#352f42; --line:#3a3348; --block:#5c2f36; --ramp:#2f5c3f; --shadow:0 10px 30px rgba(0,0,0,.45);
 }
-:root[data-theme="dark"]{ --bg:#1b1a22; --card:#262430; --text:#f1efe8; --muted:#a9a6b8; --tile:#33303e; --ramp:#2f5c3f; --block:#5c2f36; }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{background:var(--bg); color:var(--text); font-family:-apple-system,Segoe UI,Roboto,sans-serif;
+body{background:linear-gradient(180deg,var(--bg),var(--bg2) 70%); color:var(--text);
+  font-family:-apple-system,"SF Pro Text",Segoe UI,Roboto,sans-serif;
   padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
-  display:flex; flex-direction:column; align-items:center;}
-.wrap{max-width:520px; width:100%; padding:1.2rem 1rem 2rem}
-h1{font-size:1.4rem; margin:.3rem 0}
-p.lead{color:var(--muted); line-height:1.45}
-.card{background:var(--card); border-radius:16px; padding:1.1rem; box-shadow:0 4px 18px rgba(0,0,0,.12); margin-top:1rem}
-button{font:inherit; cursor:pointer; border:none; border-radius:10px; padding:.7rem 1.1rem; background:var(--accent); color:#fff; font-weight:600}
-button.secondary{background:var(--accent2)}
-button:disabled{opacity:.4; cursor:default}
-.meterWrap{display:flex; align-items:center; gap:.6rem; margin:.6rem 0 1rem}
-.meter{flex:1; height:14px; background:var(--tile); border-radius:8px; overflow:hidden}
-.meter i{display:block; height:100%; background:linear-gradient(90deg,var(--accent2),var(--good)); width:0%; transition:width .4s}
-.sceneTitle{font-size:1.1rem; font-weight:700; margin-bottom:.2rem}
-.sceneText{color:var(--muted); margin-bottom:.8rem; line-height:1.4}
-.grid{display:grid; grid-template-columns:repeat(5,1fr); gap:6px; max-width:320px; margin:0 auto}
-.cell{aspect-ratio:1; background:var(--tile); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1.3rem}
-.cell.ramp{background:var(--ramp)} .cell.block{background:var(--block)} .cell.goal{outline:2px dashed var(--good)}
-.pad{display:grid; grid-template-columns:repeat(3,48px); grid-template-rows:repeat(3,48px); gap:4px; justify-content:center; margin-top:1rem}
-.pad button{padding:0; font-size:1.2rem; background:var(--card); color:var(--text); border:1px solid var(--muted)}
-.hint{font-size:.85rem; color:var(--muted); text-align:center; margin-top:.5rem}
-.choices{display:flex; flex-direction:column; gap:.5rem; margin-top:.8rem}
-.choices button{text-align:left; background:var(--card); color:var(--text); border:1px solid var(--accent2)}
+  display:flex; flex-direction:column; align-items:center; min-height:100%;}
+.wrap{max-width:540px; width:100%; padding:1.2rem 1.1rem 2.2rem}
+h1{font-size:1.5rem; margin:.3rem 0; letter-spacing:-.01em}
+p.lead{color:var(--muted); line-height:1.55}
+.card{background:var(--card); border-radius:20px; padding:1.25rem; box-shadow:var(--shadow); margin-top:1.1rem; border:1px solid var(--line)}
+button{font:inherit; cursor:pointer; border:none; border-radius:12px; padding:.75rem 1.2rem; background:var(--accent); color:#fff; font-weight:700; box-shadow:0 6px 16px rgba(224,85,122,.35); transition:transform .15s}
+button:active{transform:scale(.97)}
+button.secondary{background:var(--accent2); box-shadow:0 6px 16px rgba(74,144,164,.35)}
+button:disabled{opacity:.4; cursor:default; box-shadow:none}
+.meterWrap{display:flex; align-items:center; gap:.7rem; margin:.6rem 0 1.1rem; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:.6rem .9rem; box-shadow:var(--shadow)}
+.meter{flex:1; height:12px; background:var(--tile); border-radius:8px; overflow:hidden}
+.meter i{display:block; height:100%; background:linear-gradient(90deg,var(--accent2),var(--accent3),var(--good)); width:0%; transition:width .5s cubic-bezier(.4,1.4,.6,1)}
+.sceneTitle{font-size:1.15rem; font-weight:800; margin-bottom:.25rem; display:flex; align-items:center; gap:.5rem}
+.sceneText{color:var(--muted); margin-bottom:.9rem; line-height:1.5}
+.sceneArt{width:100%; border-radius:16px; margin-bottom:.9rem; display:block}
+.grid{display:grid; grid-template-columns:repeat(5,1fr); gap:7px; max-width:320px; margin:0 auto}
+.cell{aspect-ratio:1; background:var(--tile); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.35rem; border:1px solid var(--line); transition:background .2s}
+.cell.ramp{background:var(--ramp)} .cell.block{background:var(--block)} .cell.goal{outline:2.5px dashed var(--good); outline-offset:-2px}
+.pad{display:grid; grid-template-columns:repeat(3,50px); grid-template-rows:repeat(3,50px); gap:5px; justify-content:center; margin-top:1.1rem}
+.pad button{padding:0; font-size:1.25rem; background:var(--card); color:var(--text); border:1px solid var(--line); box-shadow:var(--shadow)}
+.hint{font-size:.85rem; color:var(--muted); text-align:center; margin-top:.6rem}
+.choices{display:flex; flex-direction:column; gap:.55rem; margin-top:.9rem}
+.choices button{text-align:left; background:var(--card); color:var(--text); border:1.5px solid var(--accent2); box-shadow:none; font-weight:600}
+.choices button:hover{background:var(--tile)}
 .hidden{display:none}
-.ribbonStage{position:relative; height:220px; background:linear-gradient(#bcd9e6,#eef3e0); border-radius:14px; overflow:hidden; margin-top:1rem}
-:root[data-theme="dark"] .ribbonStage{background:linear-gradient(#232233,#2c2b3a)}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .ribbonStage{background:linear-gradient(#232233,#2c2b3a)} }
-.ribbon{position:absolute; left:0; right:0; top:50%; height:26px; margin-top:-13px; background:var(--ribbon); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; letter-spacing:.05em; transition:transform .6s, opacity .6s}
-.ribbon.cut{transform:translateY(-40px) rotate(-6deg); opacity:0}
-.asiya{position:absolute; bottom:14px; left:14px; font-size:2.2rem; transition:left 1.4s ease-in-out}
-.asiya.run{left:calc(100% - 50px)}
-footer{color:var(--muted); font-size:.8rem; text-align:center; margin-top:1.4rem}
-#introScreen{display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:70vh; text-align:center}
+.ribbonStage{position:relative; height:240px; border-radius:18px; overflow:hidden; margin-top:1rem; box-shadow:inset 0 0 0 1px var(--line)}
+.asiya{position:absolute; bottom:18px; left:18px; font-size:2.4rem; transition:left 1.6s cubic-bezier(.3,.9,.4,1); filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
+.asiya.run{left:calc(100% - 56px)}
+.ribbonPost{position:absolute; bottom:0; width:10px; height:70px; background:#8a6a3a; border-radius:3px}
+.ribbonBand{position:absolute; top:50%; height:22px; margin-top:-11px; background:linear-gradient(180deg,#ef6a86,var(--ribbon)); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; font-size:.78rem; letter-spacing:.12em; transition:all .7s cubic-bezier(.3,.6,.3,1); box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.ribbonBand.left{left:30px; width:calc(50% - 30px); border-radius:4px 0 0 4px}
+.ribbonBand.right{right:30px; width:calc(50% - 30px); border-radius:0 4px 4px 0}
+.ribbonBand.left.cut{transform:translate(-18px,-55px) rotate(-18deg)}
+.ribbonBand.right.cut{transform:translate(18px,-55px) rotate(18deg)}
+.confetti{position:absolute; inset:0; pointer-events:none; overflow:hidden}
+.confetti i{position:absolute; top:-10px; width:7px; height:12px; opacity:0; border-radius:2px}
+footer{color:var(--muted); font-size:.78rem; text-align:center; margin-top:1.6rem; line-height:1.5}
+#introScreen{display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:76vh; text-align:center}
 #introScreen.hidden{display:none}
-#introScreen .ico{width:72px; height:72px; border-radius:18px; margin-bottom:1rem; opacity:0; animation:fade .8s forwards}
+#introScreen .ico{width:84px; height:84px; border-radius:22px; margin-bottom:1.1rem; opacity:0; animation:fade .8s forwards; box-shadow:var(--shadow)}
 #introScreen h1{opacity:0; animation:fade .8s .2s forwards}
-#introScreen .credit{opacity:0; animation:fade .8s .6s forwards; color:var(--muted); letter-spacing:.08em; font-size:.85rem; margin-top:.6rem}
-@keyframes fade{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
-.analysis .bar{display:flex; align-items:center; gap:.5rem; margin:.4rem 0}
-.analysis .bar span{width:9rem; font-size:.85rem; color:var(--muted)}
-.analysis .barTrack{flex:1; height:10px; background:var(--tile); border-radius:6px; overflow:hidden}
-.analysis .barTrack i{display:block; height:100%; background:var(--accent)}
-.small{font-size:.8rem; color:var(--muted)}
+#introScreen .credit{opacity:0; animation:fade .8s .6s forwards; color:var(--muted); letter-spacing:.1em; font-size:.8rem; margin-top:.5rem; text-transform:uppercase}
+#introScreen .card{opacity:0; animation:fade .8s .85s forwards}
+@keyframes fade{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+.progressDots{display:flex; gap:6px; justify-content:center; margin:.9rem 0 .2rem}
+.progressDots i{width:8px; height:8px; border-radius:50%; background:var(--tile); border:1px solid var(--line)}
+.progressDots i.on{background:var(--accent)}
+.report h3{font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:1.1rem 0 .4rem}
+.report h3:first-of-type{margin-top:.2rem}
+.metricRow{display:flex; align-items:center; gap:.6rem; margin:.5rem 0}
+.metricRow .lbl{width:9.2rem; font-size:.88rem; font-weight:600}
+.metricRow .track{flex:1; height:11px; background:var(--tile); border-radius:7px; overflow:hidden}
+.metricRow .track i{display:block; height:100%; border-radius:7px}
+.metricRow .pct{width:2.6rem; text-align:right; font-variant-numeric:tabular-nums; font-size:.85rem; color:var(--muted)}
+.tag{display:inline-block; background:var(--tile); border:1px solid var(--line); border-radius:999px; padding:.15rem .6rem; font-size:.78rem; font-weight:700; color:var(--accent)}
+table.ep{width:100%; border-collapse:collapse; font-size:.84rem; margin-top:.4rem}
+table.ep th,table.ep td{text-align:left; padding:.4rem .3rem; border-bottom:1px solid var(--line)}
+table.ep th{color:var(--muted); font-weight:600; font-size:.76rem; text-transform:uppercase}
+.note{font-size:.82rem; color:var(--muted); line-height:1.55; background:var(--tile); border-radius:12px; padding:.8rem .9rem; margin-top:.7rem}
 </style>
 </head>
 <body>
@@ -74,18 +98,20 @@ footer{color:var(--muted); font-size:.8rem; text-align:center; margin-top:1.4rem
   <div id="introScreen">
     <img class="ico" src="icon-180.png" alt="">
     <h1>🦽 Без барьеров<br>история Асии</h1>
-    <div class="credit">СДЕЛАНО ЗОЛОТОВОЙ АНФИСОЙ</div>
-    <div class="card" style="margin-top:1.4rem">
-      <p class="lead" id="introText">Асия хочет быть частью этого города — как любой другой человек. Помоги ей найти доступный путь в четырёх местах и поговорить с людьми. В конце — город вместе снимет барьер.</p>
-      <button id="startBtn">Начать игру</button>
+    <div class="credit">Сделано Золотовой Анфисой</div>
+    <div class="card" style="margin-top:1.4rem; text-align:left">
+      <p class="lead">Асия передвигается на коляске и хочет быть частью города наравне со всеми. Пройди четыре места города: найди доступный путь и выбери, как Асия ответит людям вокруг. В конце — городская лента-барьер будет разорвана, а игра соберёт короткий отчёт по твоим решениям.</p>
+      <div style="text-align:center;margin-top:1rem"><button id="startBtn">Начать игру</button></div>
     </div>
   </div>
 
   <div id="gameRoot" class="hidden">
     <div class="meterWrap"><span>🤝</span><div class="meter"><i id="meterFill"></i></div><span id="meterNum">0%</span></div>
+    <div class="progressDots" id="dots"></div>
 
     <div class="card hidden" id="levelCard">
       <div class="sceneTitle" id="lvlTitle"></div>
+      <svg class="sceneArt" id="lvlArt" viewBox="0 0 400 110" height="92"></svg>
       <div class="sceneText" id="lvlText"></div>
       <div class="grid" id="grid"></div>
       <div class="pad">
@@ -97,28 +123,56 @@ footer{color:var(--muted); font-size:.8rem; text-align:center; margin-top:1.4rem
     </div>
 
     <div class="card hidden" id="dialogCard">
-      <div class="sceneTitle" id="dlgWho"></div>
+      <div class="sceneTitle"><span id="dlgEmoji"></span><span id="dlgWho"></span></div>
       <div class="sceneText" id="dlgText"></div>
       <div class="choices" id="dlgChoices"></div>
     </div>
 
     <div class="card hidden" id="finaleCard">
-      <div class="sceneTitle">Финал: день города</div>
+      <div class="sceneTitle">🎉 Финал: день города</div>
       <div class="sceneText">Люди собрались на площади. Асия подъезжает к ленте — символу барьера, который отделял её от всех остальных.</div>
-      <div class="ribbonStage">
-        <div class="ribbon" id="ribbon">БАРЬЕР</div>
+      <div class="ribbonStage" id="ribbonStage">
+        <svg width="100%" height="100%" viewBox="0 0 400 240" preserveAspectRatio="none" style="position:absolute;inset:0">
+          <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#bfe0ea"/><stop offset="1" stop-color="#f3eccb"/>
+          </linearGradient></defs>
+          <rect width="400" height="240" fill="url(#sky)"/>
+          <circle cx="340" cy="46" r="26" fill="#ffe9a8"/>
+          <g fill="#9bb7c4" opacity=".6"><rect x="0" y="150" width="54" height="90"/><rect x="60" y="120" width="60" height="120"/><rect x="300" y="135" width="100" height="105"/></g>
+          <g fill="#7fae8e"><rect x="130" y="130" width="140" height="110"/></g>
+          <g id="confettiGroup"></g>
+        </svg>
+        <div class="ribbonBand left" id="ribbonL">БАРЬЕР</div>
+        <div class="ribbonPost" style="left:30px"></div>
+        <div class="ribbonBand right" id="ribbonR">БАРЬЕР</div>
+        <div class="ribbonPost" style="right:30px"></div>
         <div class="asiya" id="asiyaSprite">🧑‍🦽</div>
       </div>
       <div style="text-align:center;margin-top:1rem"><button id="cutBtn">Разорвать ленту</button></div>
 
-      <div class="card analysis hidden" id="reportCard">
-        <div class="sceneTitle">Итоговая рефлексия по выборам</div>
-        <p class="small">Это не диагноз и не настоящее психологическое заключение — просто сводка по тому, как игрок отвечал за Асию. Такой отчёт можно обсудить с психологом как повод для разговора, а не как результат теста.</p>
-        <div class="bar"><span>Открытость</span><div class="barTrack"><i id="barOpen"></i></div></div>
-        <div class="bar"><span>Избегание</span><div class="barTrack"><i id="barAvoid"></i></div></div>
-        <div class="bar"><span>Защитная реакция</span><div class="barTrack"><i id="barDefend"></i></div></div>
-        <p class="sceneText" id="reportText" style="margin-top:.6rem"></p>
-        <div style="display:flex; gap:.5rem; flex-wrap:wrap">
+      <div class="card report hidden" id="reportCard">
+        <div class="sceneTitle">📋 Отчёт по итогам прохождения</div>
+        <div class="note">Это игровая рефлексия по интерактивному сценарию, а не психодиагностический инструмент и не клиническое заключение. Корректнее рассматривать её как качественный материал для обсуждения — например, в рамках курсовой или методички по инклюзии.</div>
+
+        <h3>Методика</h3>
+        <p class="sceneText" style="margin-bottom:.3rem">Игрок проходит 4 эпизода (школа, парк, транспорт, кафе). В каждом сначала решается пространственная задача (поиск доступного маршрута), затем — одна реплика в диалоге с неигровым персонажем из трёх вариантов: <b>открытая</b> реакция (прямое спокойное объяснение), <b>избегающая</b> (уход от контакта) и <b>защитная</b> (раздражённый ответ). Доля каждого типа реплик за 4 эпизода и образует три показателя ниже.</p>
+
+        <h3>Результаты</h3>
+        <div class="metricRow"><span class="lbl">Открытость</span><div class="track"><i id="barOpen" style="background:var(--good)"></i></div><span class="pct" id="numOpen">0%</span></div>
+        <div class="metricRow"><span class="lbl">Избегание</span><div class="track"><i id="barAvoid" style="background:var(--accent2)"></i></div><span class="pct" id="numAvoid">0%</span></div>
+        <div class="metricRow"><span class="lbl">Защитная реакция</span><div class="track"><i id="barDefend" style="background:var(--ribbon)"></i></div><span class="pct" id="numDefend">0%</span></div>
+        <div class="metricRow"><span class="lbl">Итог. принятие среды</span><div class="track"><i id="barTrust" style="background:var(--accent3)"></i></div><span class="pct" id="numTrust">0%</span></div>
+
+        <h3>Журнал эпизодов</h3>
+        <table class="ep"><thead><tr><th>Эпизод</th><th>Собеседник</th><th>Тип реакции</th></tr></thead><tbody id="epBody"></tbody></table>
+
+        <h3>Интерпретация</h3>
+        <p class="sceneText" id="reportText"></p>
+
+        <h3>Ограничения метода</h3>
+        <p class="sceneText" style="margin-bottom:0">Выборка решений — всего 4 эпизода, сценарии заранее заданы и не охватывают всей вариативности реальных ситуаций, а "типы реакций" — авторская классификация в рамках прототипа, не валидированная психометрическая шкала. Результат стоит использовать как иллюстрацию механики, а не как измерение личностных черт игрока.</p>
+
+        <div style="display:flex; gap:.5rem; flex-wrap:wrap; margin-top:1rem">
           <button class="secondary" id="downloadBtn">Скачать отчёт (.txt)</button>
           <button class="secondary" id="againBtn">Сыграть ещё раз</button>
         </div>
@@ -126,55 +180,69 @@ footer{color:var(--muted); font-size:.8rem; text-align:center; margin-top:1.4rem
     </div>
   </div>
 
-  <footer>Учебный прототип об инклюзии. Люди с инвалидностью — такая же часть общества, просто иногда городу самому не хватает пандусов.</footer>
+  <footer>Учебный прототип об инклюзии.<br>Люди с инвалидностью — такая же часть общества, просто иногда городу самому не хватает пандусов.</footer>
 </div>
 
 <script>
+const ART = {
+  school: `<rect x="20" y="20" width="360" height="80" rx="6" fill="#d7c9a8"/><rect x="40" y="40" width="50" height="60" fill="#8a6a3a"/><polygon points="180,10 220,40 140,40" fill="#b5493f"/><rect x="150" y="40" width="60" height="60" fill="#e7dcc0"/><rect x="250" y="55" width="22" height="45" fill="#6f93a8"/><rect x="285" y="55" width="22" height="45" fill="#6f93a8"/>`,
+  park: `<rect x="0" y="60" width="400" height="50" fill="#9fc98a"/><circle cx="70" cy="40" r="26" fill="#6ea85a"/><rect x="65" y="55" width="10" height="25" fill="#7a5a36"/><circle cx="320" cy="35" r="30" fill="#6ea85a"/><rect x="313" y="55" width="12" height="30" fill="#7a5a36"/><rect x="150" y="70" width="90" height="8" fill="#c9bfa4"/>`,
+  bus: `<rect x="40" y="25" width="300" height="60" rx="10" fill="#4a90a4"/><rect x="60" y="38" width="50" height="28" rx="3" fill="#dff1f5"/><rect x="125" y="38" width="50" height="28" rx="3" fill="#dff1f5"/><rect x="190" y="38" width="50" height="28" rx="3" fill="#dff1f5"/><circle cx="90" cy="92" r="14" fill="#2b2630"/><circle cx="290" cy="92" r="14" fill="#2b2630"/>`,
+  cafe: `<rect x="40" y="30" width="320" height="65" rx="8" fill="#e8d3b0"/><rect x="60" y="50" width="60" height="45" fill="#b5493f"/><rect x="150" y="18" width="18" height="30" fill="#8a6a3a"/><circle cx="159" cy="14" r="10" fill="#f3a53e"/><rect x="250" y="50" width="90" height="45" fill="#dff1f5"/>`
+};
 const LEVELS = [
-  { title:'Уровень 1 · Школа', text:'У входа — лестница. Нужно найти пандус сбоку, чтобы попасть на урок.',
+  { key:'school', title:'Уровень 1 · Школа', text:'У входа — лестница. Нужно найти пандус сбоку, чтобы попасть на урок.',
     goal:[4,2], blocks:[[1,2],[2,2]], ramps:[[3,2]],
-    npc:'Одноклассник', line:'Ого, а зачем тебе кто-то помогает, ты что, сама не можешь?',
+    npc:'Одноклассник', emoji:'🧑‍🎓', line:'Ого, а зачем тебе кто-то помогает, ты что, сама не можешь?',
     choices:[
       {t:'Спокойно объяснить: иногда нужна помощь, и это нормально', type:'assertive', good:true},
       {t:'Промолчать и уехать', type:'avoidant', good:false},
       {t:'Раздражённо огрызнуться', type:'defensive', good:false}
     ]},
-  { title:'Уровень 2 · Парк', text:'Дорожка разбита бордюром. Поищи пологий съезд.',
+  { key:'park', title:'Уровень 2 · Парк', text:'Дорожка разбита бордюром. Поищи пологий съезд.',
     goal:[0,4], blocks:[[2,1],[2,2],[2,3]], ramps:[[2,0]],
-    npc:'Мама с коляской', line:'Смотри, ей тоже нужен съезд, как и нам с коляской — тут одна проблема на двоих.',
+    npc:'Мама с коляской', emoji:'🤱', line:'Смотри, ей тоже нужен съезд, как и нам с коляской — тут одна проблема на двоих.',
     choices:[
       {t:'Согласиться: доступная среда удобна всем', type:'assertive', good:true},
-      {t:'Пожать плечами и промолчать', type:'avoidant', good:false}
+      {t:'Пожать плечами и промолчать', type:'avoidant', good:false},
+      {t:'Сказать, что это не её дело', type:'defensive', good:false}
     ]},
-  { title:'Уровень 3 · Автобус', text:'У первой двери нет аппарели. Доедь до средней, где её опускают.',
+  { key:'bus', title:'Уровень 3 · Автобус', text:'У первой двери нет аппарели. Доедь до средней, где её опускают.',
     goal:[4,0], blocks:[[1,0],[2,0]], ramps:[[1,1],[2,1]],
-    npc:'Водитель', line:'Подождите, сейчас опущу аппарель, никуда не торопитесь.',
+    npc:'Водитель', emoji:'🚍', line:'Подождите, сейчас опущу аппарель, никуда не торопитесь.',
     choices:[
       {t:'Поблагодарить', type:'accepting', good:true},
-      {t:'Сделать вид, что не услышала', type:'avoidant', good:false}
+      {t:'Сделать вид, что не услышала', type:'avoidant', good:false},
+      {t:'Буркнуть, что и так все смотрят', type:'defensive', good:false}
     ]},
-  { title:'Уровень 4 · Кафе', text:'У входа ступенька. Есть отдельный безбарьерный вход сбоку.',
+  { key:'cafe', title:'Уровень 4 · Кафе', text:'У входа ступенька. Есть отдельный безбарьерный вход сбоку.',
     goal:[2,4], blocks:[[2,1]], ramps:[[1,1]],
-    npc:'Бариста', line:'Давайте мы вам столик у окна освободим, как и всем гостям?',
+    npc:'Бариста', emoji:'☕', line:'Давайте мы вам столик у окна освободим, как и всем гостям?',
     choices:[
       {t:'Сказать спасибо, это именно то, что нужно', type:'accepting', good:true},
-      {t:'Уйти, не ответив', type:'avoidant', good:false}
+      {t:'Уйти, не ответив', type:'avoidant', good:false},
+      {t:'Ответить резко: обойдусь без особого отношения', type:'defensive', good:false}
     ]}
 ];
 let trust = 0, cur = 0, pos = [0,0];
 const picks = [];
 const $ = s => document.querySelector(s);
+const TYPE_RU = {assertive:'Открытая', accepting:'Открытая (принятие)', avoidant:'Избегающая', defensive:'Защитная'};
 
 $('#startBtn').onclick = () => {
   $('#introScreen').classList.add('hidden');
   $('#gameRoot').classList.remove('hidden');
-  openLevel(0);
+  renderDots(); openLevel(0);
 };
-function updateMeter(){ const p = Math.max(0,Math.min(100,trust)); $('#meterFill').style.width=p+'%'; $('#meterNum').textContent=p+'%'; }
+function renderDots(){
+  $('#dots').innerHTML = LEVELS.map((_,i)=>`<i class="${i<=cur?'on':''}"></i>`).join('');
+}
+function updateMeter(){ const p=Math.max(0,Math.min(100,trust)); $('#meterFill').style.width=p+'%'; $('#meterNum').textContent=p+'%'; }
 function openLevel(i){
-  cur=i; pos=[0,0];
+  cur=i; pos=[0,0]; renderDots();
   $('#dialogCard').classList.add('hidden'); $('#levelCard').classList.remove('hidden');
-  const lv=LEVELS[i]; $('#lvlTitle').textContent=lv.title; $('#lvlText').textContent=lv.text; renderGrid();
+  const lv=LEVELS[i]; $('#lvlTitle').textContent=lv.title; $('#lvlText').textContent=lv.text;
+  $('#lvlArt').innerHTML = ART[lv.key]; renderGrid();
 }
 function cellType(lv,x,y){
   if (lv.blocks.some(b=>b[0]===x&&b[1]===y)) return 'block';
@@ -208,12 +276,12 @@ function move(d){
 }
 function openDialog(lv){
   $('#levelCard').classList.add('hidden'); $('#dialogCard').classList.remove('hidden');
-  $('#dlgWho').textContent=lv.npc; $('#dlgText').textContent=lv.line;
+  $('#dlgEmoji').textContent=lv.emoji+' '; $('#dlgWho').textContent=lv.npc; $('#dlgText').textContent=lv.line;
   const box=$('#dlgChoices'); box.innerHTML='';
   lv.choices.forEach(c=>{
     const b=document.createElement('button'); b.textContent=c.t;
     b.onclick = () => {
-      trust += c.good ? 20 : 3; updateMeter();
+      trust += c.good ? 20 : (c.type==='defensive' ? 0 : 5); updateMeter();
       picks.push({level: lv.title, npc: lv.npc, choice: c.t, type: c.type});
       if (cur+1 < LEVELS.length) openLevel(cur+1); else openFinale();
     };
@@ -223,7 +291,22 @@ function openDialog(lv){
 function openFinale(){ $('#dialogCard').classList.add('hidden'); $('#finaleCard').classList.remove('hidden'); }
 $('#cutBtn').onclick = () => {
   $('#cutBtn').disabled = true; $('#asiyaSprite').classList.add('run');
-  setTimeout(()=>{ $('#ribbon').classList.add('cut'); showReport(); }, 700);
+  setTimeout(()=>{
+    $('#ribbonL').classList.add('cut'); $('#ribbonR').classList.add('cut');
+    const colors=['#e0557a','#4a90a4','#f3a53e','#3fa66b'];
+    const g = document.getElementById('confettiGroup');
+    for(let i=0;i<26;i++){
+      const r = document.createElementNS('http://www.w3.org/2000/svg','rect');
+      const x = 150+Math.random()*100, delay=Math.random()*0.3;
+      r.setAttribute('x',x); r.setAttribute('y','95'); r.setAttribute('width','6'); r.setAttribute('height','10');
+      r.setAttribute('fill',colors[i%colors.length]); r.setAttribute('opacity','0');
+      r.innerHTML = `<animate attributeName="y" from="95" to="${210+Math.random()*20}" dur="${0.9+Math.random()*0.6}s" begin="${delay}s" fill="freeze"/>
+        <animate attributeName="opacity" from="1" to="0" dur="${1.2+Math.random()*0.5}s" begin="${delay}s" fill="freeze"/>
+        <animate attributeName="x" from="${x}" to="${x+(Math.random()*60-30)}" dur="${1+Math.random()*0.5}s" begin="${delay}s" fill="freeze"/>`;
+      g.appendChild(r);
+    }
+    showReport();
+  }, 700);
 };
 function showReport(){
   const n = picks.length || 1;
@@ -232,26 +315,37 @@ function showReport(){
   const openness = Math.round(100*(cnt.assertive+cnt.accepting)/n);
   const avoidance = Math.round(100*cnt.avoidant/n);
   const defend = Math.round(100*cnt.defensive/n);
-  $('#barOpen').style.width = openness+'%';
-  $('#barAvoid').style.width = avoidance+'%';
-  $('#barDefend').style.width = defend+'%';
+  const finalTrust = Math.max(0,Math.min(100,trust));
+  $('#barOpen').style.width=openness+'%'; $('#numOpen').textContent=openness+'%';
+  $('#barAvoid').style.width=avoidance+'%'; $('#numAvoid').textContent=avoidance+'%';
+  $('#barDefend').style.width=defend+'%'; $('#numDefend').textContent=defend+'%';
+  $('#barTrust').style.width=finalTrust+'%'; $('#numTrust').textContent=finalTrust+'%';
+  $('#epBody').innerHTML = picks.map(p=>`<tr><td>${p.level.replace(/^Уровень \d+ · /,'')}</td><td>${p.npc}</td><td><span class="tag">${TYPE_RU[p.type]}</span></td></tr>`).join('');
   let text;
   if (openness >= avoidance && openness >= defend)
-    text = 'Игрок чаще выбирал открытые, принимающие реакции — Асия говорила о себе прямо и благодарила за поддержку, когда это было уместно.';
+    text = 'Преобладающий стиль реагирования — открытый: в большинстве эпизодов Асия прямо объясняла ситуацию или принимала поддержку, когда это было уместно. Это соответствует сценарной "целевой" линии игры — социализации через открытый диалог, а не через избегание контакта.';
   else if (avoidance >= defend)
-    text = 'Игрок чаще выбирал промолчать или уйти — Асия в этих сценах избегала разговора, даже когда к ней обращались доброжелательно.';
+    text = 'Преобладающий стиль реагирования — избегающий: в большинстве эпизодов Асия уходила от разговора, даже когда обращение было доброжелательным. В терминах игровой механики это говорит о выборе минимизировать социальный контакт, а не о его неприятии со стороны окружения.';
   else
-    text = 'Игрок чаще выбирал резкую реакцию — Асия отвечала раздражением там, где можно было просто объяснить ситуацию.';
-  $('#reportText').textContent = text + ' Итоговый уровень понимания города: ' + Math.max(0,Math.min(100,trust)) + '%.';
+    text = 'Преобладающий стиль реагирования — защитный: в большинстве эпизодов Асия отвечала раздражением там, где было возможно нейтральное объяснение. В контексте сценария это иллюстрирует накопленную усталость от необходимости объяснять очевидное, что само по себе тоже связано с барьерной средой.';
+  $('#reportText').textContent = text;
   $('#reportCard').classList.remove('hidden');
 }
 $('#downloadBtn').onclick = () => {
-  const lines = ['Отчёт по игре «Без барьеров: история Асии»', 'Это игровая рефлексия, не клиническое заключение.', ''];
-  picks.forEach((p,i)=> lines.push((i+1)+'. '+p.level+' — '+p.npc+': выбор «'+p.choice+'» ('+p.type+')'));
-  lines.push('', $('#reportText').textContent);
+  const lines = [
+    'ОТЧЁТ ПО ИГРОВОМУ ПРОТОТИПУ «БЕЗ БАРЬЕРОВ: ИСТОРИЯ АСИИ»',
+    'Это игровая рефлексия по интерактивному сценарию, не психодиагностическое заключение.', '',
+    '1. Методика', 'Четыре эпизода, в каждом — пространственная задача (поиск доступного маршрута) и один диалоговый выбор из трёх типов: открытая / избегающая / защитная реакция.', '',
+    '2. Результаты',
+    'Открытость: '+$('#numOpen').textContent, 'Избегание: '+$('#numAvoid').textContent,
+    'Защитная реакция: '+$('#numDefend').textContent, 'Итоговое принятие среды: '+$('#numTrust').textContent, '',
+    '3. Журнал эпизодов'
+  ];
+  picks.forEach((p,i)=> lines.push((i+1)+'. '+p.level+' — '+p.npc+': «'+p.choice+'» ['+TYPE_RU[p.type]+']'));
+  lines.push('', '4. Интерпретация', $('#reportText').textContent, '',
+    '5. Ограничения метода', 'Четыре эпизода — малая, заранее заданная выборка; типы реакций — авторская классификация в рамках прототипа, не валидированная психометрическая шкала.');
   const blob = new Blob([lines.join('\n')], {type:'text/plain'});
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob); a.download = 'asiya-report.txt'; a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'asiya-report.txt'; a.click();
 };
 $('#againBtn').onclick = () => location.reload();
 </script>
